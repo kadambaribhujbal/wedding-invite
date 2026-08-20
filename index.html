@@ -120,7 +120,7 @@ p{margin:0 0 1em}
 .hero{
   position:relative;min-height:100svh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:48px var(--pad) 120px;overflow:hidden;
+  text-align:center;padding:48px var(--pad) 40px;overflow:hidden;
   background:
     radial-gradient(120% 80% at 50% 0%, #FBF4E5 0%, var(--paper) 46%, var(--paper-deep) 100%);
 }
@@ -361,7 +361,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
    COUNTDOWN
    ============================================================ */
 .hero__countdown{
-  margin:3.2em auto 0;max-width:560px;text-align:center;
+  margin:1.6em auto 0;max-width:560px;text-align:center;
 }
 .countdown__rule{
   display:flex;align-items:center;gap:16px;margin-bottom:1em;
@@ -377,7 +377,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
 .countdown__label{
   font-family:var(--f-script);
   font-size:clamp(24px,5.5vw,36px);
-  color:var(--ink-soft);line-height:1;margin:0 0 1.5em;
+  color:var(--ink-soft);line-height:1;margin:0 0 .9em;
 }
 .countdown__units{
   display:flex;align-items:center;justify-content:center;
@@ -507,15 +507,13 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
   <div class="hero__inner">
     <p class="eyebrow">You are warmly invited</p>
     <h1 class="hero__names script">Kadambari<span class="hero__amp">&amp;</span>Akshith</h1>
-    <p class="hero__tag">Two families, two traditions,<br>and one beautiful union.</p>
-
     <div class="route" aria-label="Pune to Chennai">
       <span class="route__city">Pune<small class="route__state">Maharashtra</small></span>
       <span class="route__line" aria-hidden="true"></span>
       <span class="route__city">Chennai<small class="route__state">Tamil Nadu</small></span>
     </div>
 
-    <p class="hero__sub">Are getting married</p>
+    <p class="hero__sub">Are getting married!</p>
     <p class="hero__script-pair" aria-label="Ek navi suruvat · Oru pudhiya thodakkam">एक नवी सुरुवात &nbsp;&middot;&nbsp; ஒரு புதிய தொடக்கம்</p>
 
     <div class="hero__countdown rise d3" id="countdown" aria-label="Countdown to the celebrations">

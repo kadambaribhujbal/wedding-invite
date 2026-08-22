@@ -77,6 +77,9 @@ body::after{
   letter-spacing:.34em;text-transform:uppercase;
   opacity:.72;margin:0 0 1.1em;
 }
+.hero .eyebrow{
+  font-size:clamp(14px,.9rem + .2vw,17px);
+}
 .script{font-family:var(--f-script);line-height:.86;font-weight:400}
 h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0}
 p{margin:0 0 1em}
@@ -132,7 +135,7 @@ p{margin:0 0 1em}
 .garland--r{animation-name:swayR}
 @keyframes swayR{from{transform:scaleX(-1) rotate(-1.6deg)}to{transform:scaleX(-1) rotate(1.6deg)}}
 
-.hero__inner{position:relative;z-index:2;max-width:760px}
+.hero__inner{position:relative;z-index:2;max-width:760px;text-align:center}
 .hero__names{
   font-family:var(--f-script);
   font-size:clamp(74px,20vw,178px);
@@ -160,7 +163,7 @@ p{margin:0 0 1em}
 /* route */
 .route{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0;max-width:420px}
 .route__city{
-  font-family:var(--f-util);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  font-family:var(--f-util);font-size:15px;letter-spacing:.28em;text-transform:uppercase;
   color:var(--maroon);display:inline-flex;flex-direction:column;align-items:center;
 }
 .route__state{font-size:8px;letter-spacing:.2em;color:var(--ink-soft);opacity:.7;margin-top:4px;font-weight:400}
@@ -609,7 +612,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
   <div class="wrap">
     <div class="event__inner">
       <div>
-        <p class="event__eyebrow rise">Friday · 11 December 2026 · Pune</p>
+        <p class="event__eyebrow rise" style="font-family:var(--f-script);font-size:clamp(26px,4vw,36px);letter-spacing:.04em;text-transform:none;opacity:1;color:var(--marigold)">Kadambari &amp; Akshith</p>
         <h2 class="event__title rise d1" id="t-mehendi">Mehendi<br>&amp; Sangeet</h2>
         <div class="event__rule rise d1"></div>
       </div>
@@ -621,9 +624,9 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
         </div>
         <div class="fact">
           <div class="fact__k">Where</div>
-          <div class="fact__v">Green Park Hotel<small>Pune</small></div>
+          <div class="fact__v">Hotel Green Park<small>Baner, Pune</small></div>
         </div>
-        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Green%20Park%20Hotel%20Pune">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Hotel+Green+Park/@18.5513384,73.8029391,18z/data=!4m18!1m8!3m7!1s0x3bc2bf230ed1ee57:0xd617d7f2b7b7eb6a!2sGreen+Park+Hotel,+Baner+-+Aundh+Rd,+Sanewadi,+Aundh,+Pune,+Maharashtra+411069!3b1!8m2!3d18.5520924!4d73.8040787!16s%2Fg%2F1q6b1fvfv!3m8!1s0x3bc2bf25aa4adfe7:0x98705762b16e7dea!5m2!4m1!1i2!8m2!3d18.5511696!4d73.8041072!16s%2Fg%2F1yg4dgryb?entry=ttu&amp;g_ep=EgoyMDI2MDgxNy4wIKXMDSoASAFQAw%3D%3D">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           Open in Maps
         </a>
@@ -670,7 +673,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
     <div class="event__inner">
       <div>
         <div class="akshata rise" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="event__eyebrow rise">Sunday · 13 December 2026 · Pune</p>
+        <p class="event__eyebrow rise" style="font-family:var(--f-script);font-size:clamp(26px,4vw,36px);letter-spacing:.04em;text-transform:none;opacity:1;color:var(--gold)">Kadambari &amp; Akshith</p>
         <h2 class="event__title rise d1" id="t-wedding">The Wedding</h2>
         <div class="event__rule rise d1"></div>
       </div>
@@ -684,7 +687,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
           <div class="fact__k">Where</div>
           <div class="fact__v">The Rudraksha Hall<small>Sunny's World, Pune</small></div>
         </div>
-        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Rudraksha%20Sunny%27s%20World%20Pune">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Rudraksha+Hall+Sunnys+World/@18.5606502,73.739211,276m/data=!3m1!1e3!4m6!3m5!1s0x3bc2bd0039a39945:0xdb4787b24968dfd7!8m2!3d18.561227!4d73.739206!16s%2Fg%2F11y9_4x549?entry=ttu&amp;g_ep=EgoyMDI2MDgxNy4wIKXMDSoASAFQAw%3D%3D">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           Open in Maps
         </a>
@@ -750,7 +753,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
   <div class="wrap">
     <div class="event__inner">
       <div>
-        <p class="event__eyebrow rise">Saturday · 19 December 2026 · Chennai</p>
+        <p class="event__eyebrow rise" style="font-family:var(--f-script);font-size:clamp(26px,4vw,36px);letter-spacing:.04em;text-transform:none;opacity:1;color:var(--gold-lite)">Kadambari &amp; Akshith</p>
         <h2 class="event__title rise d1" id="t-reception">The Reception</h2>
         <div class="event__rule rise d1"></div>
       </div>
@@ -783,7 +786,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
       <a class="sched__row" href="#mehendi">
         <div class="sched__date">Fri · 11 Dec · 6:00 PM</div>
         <div class="sched__name">Mehendi &amp; Sangeet</div>
-        <div class="sched__meta">Green Park Hotel, Pune</div>
+        <div class="sched__meta">Hotel Green Park, Pune</div>
       </a>
       <a class="sched__row" href="#wedding">
         <div class="sched__date">Sun · 13 Dec · 12:30 PM</div>
@@ -809,7 +812,7 @@ footer{text-align:center;padding:0 var(--pad) 52px;background:#EFE0C2}
         <h3>Pune</h3>
         <p>Pune (PNQ) is the closest airport. Mumbai (BOM) is the bigger hub and roughly three to four hours away by road, so leave yourself a buffer if you're landing there.</p>
         <p>December mornings and nights are cool. Carry something with sleeves.</p>
-      </div>
+      </div>  
       <div class="card rise d2">
         <h3>Chennai</h3>
         <p>Chennai (MAA) is about twenty minutes from the venue on Poonamallee High Road, traffic permitting.</p>

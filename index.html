@@ -61,8 +61,8 @@
 
   /* hero art sizes — capped against BOTH width and height so the
      first screen fits on a phone and on a short laptop */
-  --pillarW:clamp(34px,8vw,108px);   /* carved side pillars, phone → desktop */
-  --beadW:clamp(9px,1.35vw,17px);    /* jasmine bead diameter */
+  --floralW:clamp(148px,19vw,248px);  /* corner floral sprays */
+  --sprigW:clamp(54px,8vw,92px);      /* isolated leaf sprigs along the sides */
   --artW:min(1280px,132%);     /* arch: overflows the edges, like the original */
   --baseW:min(1280px,100%);    /* plinth: lamps, kalash, lotus */
   --nameSize:clamp(58px,min(20vw,13.5vh),165px);
@@ -186,7 +186,7 @@ h3{
   min-height:100vh;
   min-height:100svh;
   display:flex;flex-direction:column;align-items:center;
-  padding:clamp(2.4rem,6vh,3.6rem) max(var(--pad),calc(var(--pillarW) + 12px)) 0;
+  padding:clamp(2.4rem,6vh,3.6rem) var(--pad) 0;
   background:radial-gradient(120% 78% at 50% 14%,#FFFBF0 0%,var(--parchment) 46%,var(--parchment-deep) 100%);
   overflow:hidden;
 }
@@ -282,42 +282,37 @@ h3{
 .tile b.flip{opacity:0;transform:translateY(-5px) scale(.94)}
 .tile small{display:block;font-family:var(--ui);font-size:clamp(.45rem,1.7vw,.5rem);letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-top:.35rem}
 
-/* 4 · the plinth — lamps, kalash, lotus. In flow, pinned to the bottom */
-.hero__base{width:100%;margin-top:auto;position:relative;z-index:2;display:flex;justify-content:center}
-.hero__base svg{width:var(--baseW);height:auto;margin-inline:auto}
+/* 4 · the plinth — lamps, kalash, lotus, one self-contained cluster per corner */
+.hero__base{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero__base img{position:absolute;bottom:0;width:clamp(150px,20vw,260px);height:auto}
+.corner-decor--bl{left:clamp(-10px,-1.4vw,0px)}
+.corner-decor--br{right:clamp(-10px,-1.4vw,0px)}
 
-/* carved side pillars, hung with jasmine — shown at every screen size.
-   Built from gradients rather than a stretched SVG so the beads stay round. */
-.pillar{position:absolute;top:0;bottom:0;width:var(--pillarW);z-index:1}
-.pillar--l{left:0}
-.pillar--r{right:0}
-.pillar__col{
-  position:absolute;top:0;bottom:0;left:26%;width:48%;
-  background:
-    repeating-linear-gradient(180deg,rgba(154,108,42,.5) 0 4px,rgba(154,108,42,0) 4px 58px),
-    linear-gradient(90deg,#9A6C2A 0%,#F0DBA6 24%,#EBD49A 34%,#C79C4B 62%,#8A5D1E 100%);
-  opacity:.82;
-}
-.strand{
-  position:absolute;top:-8px;bottom:0;width:var(--beadW);
-  background-image:radial-gradient(circle at 50% 50%,#FFFDF6 41%,rgba(255,253,246,0) 45%);
-  background-size:var(--beadW) calc(var(--beadW) * 1.06);
-  filter:drop-shadow(0 1px 1px rgba(122,82,32,.2));
-}
-.strand--leaf{
-  background-image:radial-gradient(circle at 50% 50%,#9DBE6B 32%,rgba(157,190,107,0) 36%);
-  background-size:var(--beadW) calc(var(--beadW) * 3.2);
-  opacity:.9;
-}
-.pillar--l .strand--in{right:calc(-1 * var(--beadW) * .35)}
-.pillar--l .strand--out{left:0;opacity:.75}
-.pillar--r .strand--in{left:calc(-1 * var(--beadW) * .35)}
-.pillar--r .strand--out{right:0;opacity:.75}
+/* organic floral sprays growing in from the corners — not a border.
+   The wrapper handles position + the fade/drift entrance; the svg inside
+   handles the static mirror/rotate, so the two never fight over `transform`. */
+.floral-wrap,.leaf-wrap{position:absolute;z-index:1;opacity:0;animation:driftIn 1.15s var(--ease) both}
+.floral-wrap{width:var(--floralW)}
+.leaf-wrap{width:var(--sprigW)}
+.floral-wrap--tl{top:clamp(-14px,-1.4vw,-4px);left:clamp(-18px,-2.2vw,-6px);animation-delay:.15s}
+.floral-wrap--tr{top:clamp(-8px,0vh,6px);right:clamp(-22px,-2.6vw,-8px);animation-delay:.4s}
+.leaf-wrap--l1{top:34%;left:clamp(2px,1.2vw,16px);animation-delay:.65s}
+.leaf-wrap--l2{top:68%;left:clamp(-8px,-.4vw,4px);animation-delay:.95s}
+.leaf-wrap--r1{top:42%;right:clamp(2px,1.2vw,16px);animation-delay:.8s}
+.floral-wrap img,.leaf-wrap img{width:100%;height:auto;display:block}
 
-/* banana leaves at the top corners */
-.leafcorner{position:absolute;z-index:2;width:clamp(88px,17vw,240px);opacity:.85}
-.leafcorner--tl{top:clamp(64px,9vh,96px);left:-5%;transform:rotate(4deg)}
-.leafcorner--tr{top:clamp(64px,9vh,96px);right:-5%;transform:scaleX(-1) rotate(4deg)}
+/* a handful of loose petals drifting through the empty space, then settling */
+.petal-field{position:absolute;inset:0;z-index:1;pointer-events:none}
+.petal{position:absolute;width:var(--pw,20px);opacity:0;animation:petalDrift var(--pdur,3.4s) ease-out var(--pdelay,0s) 1 both}
+@keyframes driftIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes petalDrift{
+  0%{opacity:0;transform:translate(0,-26px) rotate(var(--pr,0deg)) scale(.7)}
+  35%{opacity:.9}
+  100%{opacity:.55;transform:translate(var(--pdx,12px),22px) rotate(calc(var(--pr,0deg) + 30deg)) scale(1)}
+}
+@media (max-width:900px){
+  .petal-field .petal:nth-child(n+5){display:none}
+}
 
 /* ============================================================
    CHAPTERS
@@ -610,14 +605,23 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
 .rise[data-d="4"]{transition-delay:.36s}
 .rise[data-d="5"]{transition-delay:.45s}
 
-.flame{transform-origin:50% 100%;animation:flame var(--fdur,2.4s) ease-in-out var(--fd,0s) infinite}
-@keyframes flame{0%,100%{transform:scale(1,1);opacity:1}40%{transform:scale(.88,1.12);opacity:.86}70%{transform:scale(1.06,.94);opacity:1}}
-.flame--b{--fdur:3.1s;--fd:-.7s}
+/* the couple's names reveal one after another, not as one block */
+.names .n,.names .amp{opacity:0}
+.names.in .n:nth-of-type(1){animation:nameIn .85s var(--ease) .05s both}
+.names.in .amp{animation:nameIn .7s var(--ease) .32s both}
+.names.in .n:nth-of-type(3){animation:nameIn .85s var(--ease) .52s both}
+@keyframes nameIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* a very slight hanging sway on the toran bells */
+.bell-swing{transform-origin:50% 4%;animation:bellSwing 4.2s ease-in-out infinite}
+@keyframes bellSwing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition-duration:.01ms !important}
   .rise{opacity:1;transform:none}
+  .names .n,.names .amp,.floral-wrap,.leaf-wrap{opacity:1 !important}
+  .petal{opacity:.5 !important}
 }
 
 /* ---------- responsive ---------- */
@@ -629,7 +633,6 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
   .divider-v::after{display:none}
   .chand--1,.chand--3{display:none}
   .dates__row{grid-template-columns:1fr;gap:1.1rem}
-  .leafcorner{opacity:.8}
 }
 @media (max-width:600px){
   .hero__salutation{letter-spacing:.24em}
@@ -681,9 +684,6 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
     <linearGradient id="gLotus" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#F6C3CE"/><stop offset="100%" stop-color="#DE7C97"/>
     </linearGradient>
-    <linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFF3C4"/><stop offset="55%" stop-color="#FFC24D"/><stop offset="100%" stop-color="#F07C1E"/>
-    </linearGradient>
     <radialGradient id="gLanternGlow">
       <stop offset="0%" stop-color="#FFDC94" stop-opacity=".95"/>
       <stop offset="60%" stop-color="#FFAE3A" stop-opacity=".45"/>
@@ -716,24 +716,6 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
       <path d="M27 118h76" stroke="#FFFDF6" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 10"/>
     </symbol>
 
-    <symbol id="diya" viewBox="0 0 90 220">
-      <style>
-        .fl{transform-origin:50% 100%;animation:fl var(--fdur,2.4s) ease-in-out var(--fd,0s) infinite}
-        @keyframes fl{0%,100%{transform:scale(1,1);opacity:1}40%{transform:scale(.88,1.12);opacity:.86}70%{transform:scale(1.06,.94);opacity:1}}
-        @media (prefers-reduced-motion:reduce){.fl{animation:none}}
-      </style>
-      <ellipse cx="45" cy="212" rx="34" ry="7" fill="url(#gBrass)"/>
-      <path d="M17 212l8-18h40l8 18z" fill="url(#gBrass)"/>
-      <rect x="39" y="86" width="12" height="110" fill="url(#gBrass)"/>
-      <ellipse cx="45" cy="176" rx="21" ry="6" fill="url(#gBrass)"/>
-      <ellipse cx="45" cy="146" rx="15" ry="5" fill="url(#gBrass)"/>
-      <ellipse cx="45" cy="116" rx="18" ry="5.5" fill="url(#gBrass)"/>
-      <path d="M22 82c0-11 46-11 46 0l-7 10H29z" fill="url(#gBrass)"/>
-      <ellipse cx="45" cy="80" rx="24" ry="8" fill="url(#gBrass)"/>
-      <ellipse cx="45" cy="78" rx="17" ry="5" fill="#7A5220" opacity=".55"/>
-      <path class="fl" d="M45 30c12 17 14 30 0 42-14-12-12-25 0-42z" fill="url(#gFlame)"/>
-    </symbol>
-
     <symbol id="lotus" viewBox="0 0 180 104">
       <g fill="url(#gLotus)">
         <path d="M90 100C68 66 74 32 90 8c16 24 22 58 0 92z" transform="rotate(-62 90 100)" opacity=".82"/>
@@ -745,16 +727,6 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
         <path d="M90 100C68 66 74 32 90 8c16 24 22 58 0 92z" transform="rotate(62 90 100)" opacity=".82"/>
       </g>
       <ellipse cx="90" cy="96" rx="16" ry="7" fill="#E8A6B6"/>
-    </symbol>
-
-    <symbol id="bleaf" viewBox="0 0 220 130">
-      <path d="M6 124C48 44 128 4 214 6 168 66 92 116 6 124z" fill="url(#gLeaf)"/>
-      <path d="M6 124C48 46 126 8 214 6" fill="none" stroke="#2F4C1D" stroke-width="2.5" opacity=".6"/>
-      <g stroke="#2F4C1D" stroke-width="1.5" opacity=".38">
-        <path d="M28 108l16-26"/><path d="M50 94l18-28"/><path d="M74 79l20-28"/>
-        <path d="M100 63l20-27"/><path d="M126 48l20-25"/><path d="M152 34l19-22"/>
-        <path d="M40 116l14-30"/><path d="M88 72l18-30"/>
-      </g>
     </symbol>
 
     <symbol id="lantern" viewBox="0 0 70 132">
@@ -796,19 +768,27 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
   <div class="hero__art" aria-hidden="true">
-    <svg class="leafcorner leafcorner--tl" viewBox="0 0 220 130"><use href="#bleaf"/></svg>
-    <svg class="leafcorner leafcorner--tr" viewBox="0 0 220 130"><use href="#bleaf"/></svg>
-    <div class="pillar pillar--l">
-      <span class="pillar__col"></span>
-      <span class="strand strand--out"></span>
-      <span class="strand strand--in"></span>
-      <span class="strand strand--leaf strand--in"></span>
+    <!-- floral sprays grow in from the corners, not down the sides — big gaps between them -->
+    <div class="floral-wrap floral-wrap--tl">
+      <img src="tamil_maharashtrian_wedding_site_assets/clean-top-left-floral-cluster.png" alt="" />
     </div>
-    <div class="pillar pillar--r">
-      <span class="pillar__col"></span>
-      <span class="strand strand--out"></span>
-      <span class="strand strand--in"></span>
-      <span class="strand strand--leaf strand--in"></span>
+    <div class="floral-wrap floral-wrap--tr">
+      <img src="tamil_maharashtrian_wedding_site_assets/clean-top-right-floral-cluster.png" alt="" />
+    </div>
+    <div class="leaf-wrap leaf-wrap--l1">
+      <img src="tamil_maharashtrian_wedding_site_assets/clean-leaf-sprig-left.png" alt="" />
+    </div>
+    <div class="leaf-wrap leaf-wrap--r1">
+      <img src="tamil_maharashtrian_wedding_site_assets/clean-leaf-sprig-right.png" alt="" />
+    </div>
+    <!-- a few loose petals scattered in the empty space, drifting in on load -->
+    <div class="petal-field">
+      <img class="petal" style="top:16%;left:22%;--pw:26px;--pr:-20deg;--pdx:14px;--pdur:3.4s;--pdelay:.5s" src="tamil_maharashtrian_wedding_site_assets/clean-petal-1.png" alt="" />
+      <img class="petal" style="top:26%;right:18%;--pw:22px;--pr:35deg;--pdx:-10px;--pdur:3.8s;--pdelay:.9s" src="tamil_maharashtrian_wedding_site_assets/clean-petal-2.png" alt="" />
+      <img class="petal" style="top:52%;left:9%;--pw:24px;--pr:-8deg;--pdx:10px;--pdur:3.1s;--pdelay:1.3s" src="tamil_maharashtrian_wedding_site_assets/clean-petal-3.png" alt="" />
+      <img class="petal" style="top:60%;right:12%;--pw:20px;--pr:15deg;--pdx:-12px;--pdur:3.6s;--pdelay:.2s" src="tamil_maharashtrian_wedding_site_assets/clean-petal-4.png" alt="" />
+      <img class="petal" style="top:38%;left:46%;--pw:18px;--pr:26deg;--pdx:8px;--pdur:4s;--pdelay:1.6s" src="tamil_maharashtrian_wedding_site_assets/clean-petal-5.png" alt="" />
+      <img class="petal" style="top:70%;left:32%;--pw:20px;--pr:-14deg;--pdx:-8px;--pdur:3.5s;--pdelay:2s" src="tamil_maharashtrian_wedding_site_assets/clean-petal-6.png" alt="" />
     </div>
   </div>
 
@@ -838,8 +818,8 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
         <path d="M853 128 Q1160 250 1440 132" stroke="#FFFDF6" stroke-width="14" stroke-dasharray="1 13"/>
         <path d="M853 138 Q1160 260 1440 142" stroke="#C9DCA8" stroke-width="8" stroke-dasharray="1 22" opacity=".8"/>
       </g>
-      <svg x="421" y="196" width="44" height="84" viewBox="0 0 40 76"><use href="#bell"/></svg>
-      <svg x="1125" y="196" width="44" height="84" viewBox="0 0 40 76"><use href="#bell"/></svg>
+      <svg class="bell-swing" x="421" y="196" width="44" height="84" viewBox="0 0 40 76"><use href="#bell"/></svg>
+      <svg class="bell-swing" x="1125" y="196" width="44" height="84" viewBox="0 0 40 76"><use href="#bell"/></svg>
       <g transform="translate(800 96)">
         <path d="M0 0v96" stroke="#B08334" stroke-width="1.6"/>
         <g fill="#E9A0B4">
@@ -880,22 +860,8 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
   </div>
 
   <div class="hero__base" aria-hidden="true">
-    <svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax meet">
-      <svg x="160" y="66" width="96" height="234" viewBox="0 0 90 220"><use href="#diya"/></svg>
-      <svg x="1312" y="66" width="96" height="234" viewBox="0 0 90 220"><use href="#diya" style="--fdur:3.1s;--fd:-.9s"/></svg>
-      <svg x="328" y="128" width="130" height="160" viewBox="0 0 130 160"><use href="#kalash"/></svg>
-      <svg x="1099" y="128" width="130" height="160" viewBox="0 0 130 160"><use href="#kalash"/></svg>
-      <svg x="-19" y="204" width="180" height="104" viewBox="0 0 180 104"><use href="#lotus"/></svg>
-      <svg x="1379" y="204" width="180" height="104" viewBox="0 0 180 104"><use href="#lotus"/></svg>
-      <rect x="240" y="268" width="1120" height="32" fill="url(#gGold)" opacity=".5"/>
-      <path d="M240 274h1120" stroke="#FBEBC4" stroke-width="1.2" opacity=".5"/>
-      <path d="M283 284h1035" stroke="#9A6C2A" stroke-width="2" opacity=".35" stroke-dasharray="4 9"/>
-      <g fill="url(#gBrass)">
-        <path d="M766 264c0 8 8 12 17 12s17-4 17-12z"/><path d="M800 264c0 8 8 12 17 12s17-4 17-12z"/>
-      </g>
-      <path class="flame" d="M783 246c5 7 6 12 0 17-6-5-5-10 0-17z" fill="url(#gFlame)"/>
-      <path class="flame flame--b" d="M817 246c5 7 6 12 0 17-6-5-5-10 0-17z" fill="url(#gFlame)"/>
-    </svg>
+    <img class="corner-decor corner-decor--bl" src="tamil_maharashtrian_wedding_site_assets/clean-bottom-left-kalash-lotus-diya.png" alt="" />
+    <img class="corner-decor corner-decor--br" src="tamil_maharashtrian_wedding_site_assets/clean-bottom-right-kalash-lotus-diya.png" alt="" />
   </div>
 </section>
 

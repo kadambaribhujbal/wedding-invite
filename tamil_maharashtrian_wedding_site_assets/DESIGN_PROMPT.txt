@@ -1,0 +1,41 @@
+WEDDING WEBSITE DESIGN PROMPT — OPTION 5 INSPIRED
+
+Create a responsive wedding invitation landing page inspired by the supplied reference image and transparent botanical assets. The aesthetic should be elegant, warm, minimal, and distinctly Tamil–Maharashtrian, NOT a rigid rectangular border.
+
+VISUAL STYLE
+- Warm ivory/cream background with extremely subtle paper texture.
+- Antique gold accents, dark warm brown typography, muted sage green foliage, soft blush pink flowers.
+- Keep the center of the page intentionally spacious. Decorations should sit in organic corner clusters and curved branches, never form continuous vertical borders.
+- Use the supplied PNG assets as transparent overlays.
+
+LAYOUT
+1. Small uppercase “YOU ARE WARMLY INVITED” near the top.
+2. Existing gold curved toran/arch with tiny bells near the upper third.
+3. Large elegant script names: “Kadambari” and “Akshith”, with the circular “&” badge between them.
+4. “PUNE” / “CHENNAI” with “MAHARASHTRA” / “TAMIL NADU” underneath.
+5. “ARE GETTING MARRIED!” followed by the existing Hindi + Tamil line from the reference.
+6. “CELEBRATIONS BEGIN IN” followed by four countdown boxes.
+7. Bottom corners contain the supplied kalash + lotus + diya compositions.
+
+DECORATION PLACEMENT
+- Top-left floral cluster: partially enters from the corner and curves inward.
+- Top-right floral cluster: similar but slightly different rotation/scale for an organic, non-symmetrical feel.
+- Add a few isolated leaf springs along the outer sides, with large gaps between them.
+- Scatter a small number of pink petals throughout the empty background.
+- Bottom-left and bottom-right decorations should be larger, grounding the page.
+- Do NOT create a continuous side border. Do NOT align decorative elements into a straight vertical line.
+
+ANIMATION
+- On page load, floral clusters gently fade/slide into position with staggered delays.
+- Gold arch/toran subtly draws or fades in.
+- Names reveal sequentially.
+- A few petals gently drift for 2–4 seconds, then stop.
+- Bells can have an extremely subtle swing.
+- Respect prefers-reduced-motion.
+
+TECHNICAL
+- Use HTML + CSS + vanilla JavaScript.
+- Use CSS absolute positioning for decorative PNG/SVG assets.
+- Keep content responsive for desktop and mobile.
+- Use object-fit/width constraints so decorations never overlap the text on small screens.
+- Prefer SVG for future editable assets; PNGs supplied here are acceptable as immediate assets.

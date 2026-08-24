@@ -635,8 +635,12 @@ textarea{resize:vertical;min-height:4.5rem;line-height:1.6}
   .dates__row{grid-template-columns:1fr;gap:1.1rem}
 }
 @media (max-width:600px){
-  .hero__salutation{letter-spacing:.24em}
+  :root{--floralW:clamp(96px,30vw,150px)}
+  .hero{padding-top:clamp(1.2rem,3vh,1.8rem)}
+  .hero__salutation{letter-spacing:.24em;margin-top:clamp(1.6rem,5vh,2.6rem);margin-bottom:clamp(.7rem,1.8vh,1.1rem)}
   .hero__line{letter-spacing:.16em}
+  .floral-wrap--tl{top:clamp(-14px,-1.4vw,-4px);left:clamp(-18px,-2.2vw,-6px)}
+  .floral-wrap--tr{top:clamp(-8px,0vh,6px);right:clamp(-22px,-2.6vw,-8px)}
   .lantern--c{display:none}
   .foot .couplet br{display:none}
 }
